@@ -4,24 +4,24 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta name="google-site-verification" content="dv3t_Paey3R3VADaYqYzbLTRcBtrDh1sMPAzTTaEZrI" />
-<title>Khen Cohen — Researcher in Quantum Information, Optics & AI</title>
-<meta name="description" content="Khen Cohen — PhD Candidate at Tel Aviv University. Research in quantum information, quantum optics, photonic computing, and machine learning theory. 10+ published papers, 9 US patents.">
+<title>Khen Cohen | Quantum Optics and Photonics, Tel Aviv University</title>
+<meta name="description" content="Khen Cohen, PhD candidate in Physics at Tel Aviv University, studies what can be computed with light, in theory and in the lab: quantum optics, photonic devices and learning theory. Co-founder of Dtect Labs.">
 <meta name="keywords" content="Khen Cohen, quantum information, quantum optics, photonic computing, Tel Aviv University, machine learning, quantum scrambling, quantum gates, deepfake detection, distributed acoustic sensing, PhD researcher, physics">
 <meta name="author" content="Khen Cohen">
 <link rel="canonical" href="https://khencohen.github.io/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Khen Cohen — Researcher in Quantum Information, Optics & AI">
-<meta property="og:description" content="PhD Candidate at Tel Aviv University. Research in quantum information, quantum optics, photonic computing, and machine learning theory.">
+<meta property="og:title" content="Khen Cohen | Quantum Optics and Photonics, Tel Aviv University">
+<meta property="og:description" content="I study what can be computed with light, in theory and in the lab. PhD candidate in Physics at Tel Aviv University and co-founder of Dtect Labs.">
 <meta property="og:url" content="https://khencohen.github.io/">
 <meta property="og:image" content="https://khencohen.github.io/figures/profile.jpg">
 <meta property="og:site_name" content="Khen Cohen">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Khen Cohen — Researcher in Quantum Information, Optics & AI">
-<meta name="twitter:description" content="PhD Candidate at Tel Aviv University. Research in quantum information, quantum optics, photonic computing, and machine learning theory.">
+<meta name="twitter:title" content="Khen Cohen | Quantum Optics and Photonics, Tel Aviv University">
+<meta name="twitter:description" content="I study what can be computed with light, in theory and in the lab. PhD candidate in Physics at Tel Aviv University and co-founder of Dtect Labs.">
 <meta name="twitter:image" content="https://khencohen.github.io/figures/profile.jpg">
 
 <!-- JSON-LD Structured Data -->
@@ -133,10 +133,11 @@ body { background-color: #faf9f7; color: #1a1c1b; }
 .filter-btn.active { background: #1a1c1b !important; color: #ffffff !important; border-color: #1a1c1b !important; }
 .pub-row { transition: opacity 0.4s ease, transform 0.3s ease; }
 .pub-row.dimmed { opacity: 0.25; pointer-events: none; }
-.research-card { cursor: pointer; transition: all 0.35s ease; position: relative; overflow: hidden; }
-.research-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:#536256; transform:scaleX(0); transition:transform 0.35s ease; }
-.research-card.active::after { transform:scaleX(1); }
-.research-card.active { background: #e9e8e6 !important; }
+.pub-more { display: none !important; }
+#publications.show-all .pub-more { display: flex !important; }
+@media (min-width: 768px) { #publications.show-all .pub-more { display: grid !important; } }
+.talk-list > li { break-inside: avoid; }
+section[id], #talks { scroll-margin-top: 80px; }
 </style>
 </head>
 <body class="font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
@@ -165,139 +166,181 @@ body { background-color: #faf9f7; color: #1a1c1b; }
 <nav id="navbar" class="sticky top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/50">
   <div class="max-w-[1280px] mx-auto flex justify-between items-center px-5 md:px-16 h-20">
     <a href="#" class="font-headline text-2xl font-medium tracking-tight text-on-surface no-underline hover:no-underline">Khen Cohen</a>
-    <div class="hidden md:flex gap-8 items-center" id="navLinks">
+    <div class="hidden lg:flex gap-7 items-center" id="navLinks">
       <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#research">Research</a>
       <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#publications">Publications</a>
-      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#news">News</a>
-      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#talks">Talks</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#venture">Dtect Labs</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#teaching">Teaching</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#news">News &amp; Talks</a>
       <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#background">Background</a>
-      <a class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label text-sm hover:bg-on-surface-variant transition-colors duration-300 no-underline" href="Khen_Cohen_CV.pdf" target="_blank">Curriculum Vitae</a>
+      <a class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label text-sm hover:bg-on-surface-variant transition-colors duration-300 no-underline" href="Khen_Cohen_CV.pdf" target="_blank">CV</a>
     </div>
-    <button class="text-on-surface md:hidden flex items-center" id="hamburger">
+    <button class="text-on-surface lg:hidden flex items-center" id="hamburger" aria-label="Menu">
       <span class="material-symbols-outlined">menu</span>
     </button>
   </div>
 </nav>
 
 <!-- MOBILE NAV -->
-<div id="mobileNav" class="sticky top-20 z-40 bg-surface/95 backdrop-blur-xl hidden md:hidden flex-col gap-4 px-6 py-6 border-b border-outline-variant/40">
-  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#research">Research</a>
-  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#publications">Publications</a>
-  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#news">News</a>
-  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#talks">Talks</a>
-  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#background">Background</a>
-  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#contact">Contact</a>
+<div id="mobileNav" class="sticky top-20 z-40 bg-surface/95 backdrop-blur-xl hidden lg:hidden flex-col gap-4 px-6 py-6 border-b border-outline-variant/40">
+  <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#research">Research</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#publications">Publications</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#venture">Dtect Labs</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#teaching">Teaching</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#news">News &amp; Talks</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300 no-underline" href="#background">Background</a>
+      <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="#contact">Contact</a>
   <a class="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline" href="Khen_Cohen_CV.pdf" target="_blank">Curriculum Vitae</a>
 </div>
 
 <main class="max-w-[1280px] mx-auto px-5 md:px-16">
 
 <!-- ═══ HERO ═══ -->
-<section class="py-12 md:py-20 flex flex-col md:flex-row items-center gap-10 md:gap-16">
+<section class="py-10 md:py-20 flex flex-col md:flex-row items-center gap-8 md:gap-16">
   <div class="flex-1 order-2 md:order-1">
-    <span class="inline-flex items-center rounded-full bg-secondary-container/60 px-4 py-2 font-label text-xs text-on-secondary-container w-max mb-7 border border-secondary/20">
-      <span class="material-symbols-outlined mr-2 text-[16px]">science</span>
-      Quantum Information &middot; Optics &middot; Learning Theory
-    </span>
     <h1 class="font-headline text-4xl md:text-5xl lg:text-[3.4rem] font-medium tracking-tight leading-[1.1] text-on-surface mb-7">
-      Quantum <span class="text-secondary">information</span>, optics &amp; learning theory.
+      I study what can be <span class="text-secondary">computed with light</span>, in theory and in the lab.
     </h1>
     <p class="font-body text-lg text-on-surface-variant leading-relaxed mb-4 max-w-xl">
-      I'm a PhD candidate at <span class="text-on-surface font-medium">Tel Aviv University</span>, exploring questions at the intersection of quantum information, photonic hardware, and machine learning theory.
+      I'm Khen Cohen, a PhD candidate in Physics at <span class="text-on-surface font-medium">Tel Aviv University</span>. I like to carry an idea the whole way: derive the design, build the optical setup and take the data. A second line of my work asks why learning algorithms behave as they do.
     </p>
-    <p class="font-body text-sm text-on-tertiary-container leading-relaxed mb-8">
-      Advised by Prof. Yaron Oz &middot; School of Physics &amp; Astronomy
+    <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-8 max-w-xl">
+      Theory with Prof. Yaron Oz; experiments with Prof. Ady Arie and Prof. Haim Suchowski. Also co-founder and Head of Research at <a href="#venture" class="text-on-surface font-medium underline underline-offset-4 decoration-secondary/50 hover:text-secondary">Dtect Labs</a>.
     </p>
-    <p class="font-body text-sm text-on-surface-variant leading-relaxed -mt-4 mb-8">Co-Founder &amp; Head of Research at <a href="https://dtectlabs.com/" target="_blank" class="text-on-surface font-medium underline underline-offset-4 decoration-secondary/50 hover:text-secondary">Dtect Labs</a></p>
     <div class="flex flex-wrap gap-3">
-      <a href="mailto:khencohen@mail.tau.ac.il" class="bg-primary text-on-primary px-7 py-3.5 rounded-lg font-label text-sm hover:bg-on-surface-variant transition-colors no-underline flex items-center gap-2">
+      <a href="mailto:khencohen@mail.tau.ac.il" class="bg-primary text-on-primary px-6 py-3.5 rounded-lg font-label text-sm hover:bg-on-surface-variant transition-colors no-underline flex items-center gap-2">
         <span class="material-symbols-outlined text-[18px]">mail</span> Email
       </a>
-      <a href="https://scholar.google.com/citations?user=7m99nyUAAAAJ&amp;hl=en" target="_blank" class="bg-surface-container text-on-surface px-6 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">Scholar</a>
-      <a href="https://orcid.org/0000-0002-1802-8146" target="_blank" class="bg-surface-container text-on-surface px-6 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">ORCID</a>
-      <a href="https://github.com/khencohen" target="_blank" class="bg-surface-container text-on-surface px-6 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">GitHub</a>
+      <a href="Khen_Cohen_CV.pdf" target="_blank" class="bg-surface-container text-on-surface px-5 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">CV</a>
+      <a href="https://scholar.google.com/citations?user=7m99nyUAAAAJ&amp;hl=en" target="_blank" class="bg-surface-container text-on-surface px-5 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">Scholar</a>
+      <a href="https://www.linkedin.com/in/khencohen/" target="_blank" class="bg-surface-container text-on-surface px-5 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">LinkedIn</a>
+      <a href="https://github.com/khencohen" target="_blank" class="bg-surface-container text-on-surface px-5 py-3.5 rounded-lg font-label text-sm hover:bg-surface-container-high transition-colors no-underline border border-outline-variant/40">GitHub</a>
     </div>
   </div>
-  <div class="flex-1 order-1 md:order-2 w-full max-w-xs md:max-w-sm relative group">
+  <div class="flex-1 order-1 md:order-2 w-full max-w-[200px] md:max-w-sm relative group">
     <div class="absolute inset-0 bg-secondary-container/50 rounded-2xl transform translate-x-4 translate-y-4 -z-10 transition-transform duration-500 group-hover:translate-x-6 group-hover:translate-y-6"></div>
     <img alt="Khen Cohen" class="w-full h-auto aspect-[4/5] object-cover object-top rounded-2xl border border-outline-variant/30 organic-shadow transition-transform duration-500 group-hover:-translate-y-1" src="figures/profile.jpg"/>
   </div>
 </section>
 
-<!-- Divider -->
-<div class="w-full h-px bg-outline-variant/40 my-6"></div>
-
-  <div class="mb-8 flex flex-col sm:flex-row gap-6 items-center bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow p-6">
-    <img src="figures/fresnelLens.jpeg" alt="Explaining a Fresnel lens to my son" loading="lazy" onclick="openImage('figures/fresnelLens.jpeg','Where it starts — explaining a Fresnel lens to my son')" class="w-full sm:w-52 aspect-square object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"/>
-    <div>
-      <span class="font-label text-[10px] text-secondary uppercase tracking-widest mb-2 block">Outreach</span>
-      <h3 class="font-headline text-2xl font-medium text-on-surface mb-2">Where it starts</h3>
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed">My son, exploring a Fresnel lens right after I tried to explain how it works.</p>
-    </div>
+<div class="border-y border-outline-variant/40 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+  <div class="md:pr-6">
+    <p class="font-label text-xs text-secondary mb-2">Now</p>
+    <h3 class="font-body font-medium text-on-surface mb-1">PhD in Physics, Tel Aviv University</h3>
+    <p class="font-body text-sm text-on-surface-variant leading-relaxed">2023&ndash;2028. Lecturer in Engineering and supervisor of final-year projects.</p>
   </div>
+  <div class="md:pr-6">
+    <p class="font-label text-xs text-secondary mb-2">March&ndash;May 2027</p>
+    <h3 class="font-body font-medium text-on-surface mb-1">Visiting ITAMP, Harvard</h3>
+    <p class="font-body text-sm text-on-surface-variant leading-relaxed">Institute for Theoretical Atomic, Molecular and Optical Physics.</p>
+  </div>
+  <div class="md:pr-6">
+    <p class="font-label text-xs text-secondary mb-2">From 2028</p>
+    <h3 class="font-body font-medium text-on-surface mb-1">Planning a postdoc in quantum optics</h3>
+    <p class="font-body text-sm text-on-surface-variant leading-relaxed">My goal is to lead an academic group that carries ideas from theory to working devices.</p>
+  </div>
+</div>
 
 <!-- ═══ RESEARCH ═══ -->
 <section id="research" class="py-16 md:py-24">
   <div class="mb-10">
     <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Research</span>
-    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">What I work on</h2>
+    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">From fundamental questions to working systems</h2>
+    <p class="font-body text-on-surface-variant leading-relaxed mt-4 max-w-3xl">Eight selected works, in three steps: understand a physical or learning system, build a device from it, and test it in the real world.</p>
   </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 text-on-surface-variant leading-relaxed">
-    <p>
-      I'm drawn to problems that sit at the boundaries between fields. Much of my work focuses on quantum photonic computing &mdash;
-      designing robust quantum gates in integrated circuits, building spatial mode transformers, and developing quantum key
-      distribution protocols. I'm particularly interested in how ideas from robust control can make photonic quantum devices
-      practical and scalable.
-    </p>
-    <p>
-      In parallel, I study quantum many-body physics &mdash; complexity diagnostics, quantum scrambling, localization transitions,
-      and symmetry enhancement measurements in integrable models. I also explore foundational questions in machine learning theory
-      (why gradient-based learning works, high-dimensional classification).
-      I find that moving between these areas often leads to unexpected connections &mdash; methods from one field becoming tools
-      in another.
-    </p>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-    <div class="research-card bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow p-9 flex flex-col justify-between min-h-[280px] group" data-filter="qi" onclick="toggleFilter('qi')">
-      <div>
-        <span class="material-symbols-outlined text-secondary text-3xl mb-4 block">blur_on</span>
-        <h3 class="font-headline text-2xl font-medium text-on-surface mb-3">Quantum Information</h3>
-        <span class="font-label text-[10px] text-on-secondary-container px-2.5 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Theory</span>
-      </div>
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed mt-4">
-        Many-body localization, quantum scrambling, symmetry enhancement in integrable models, graph state fusion, and quantum switching protocols.
-      </p>
+  <div class="mb-14 last:mb-0">
+    <div class="md:flex md:items-baseline md:gap-8 mb-6">
+      <h3 class="font-headline text-2xl md:text-3xl font-medium text-on-surface md:w-1/4 shrink-0 mb-2">Understand</h3>
+      <p class="font-body text-on-surface-variant leading-relaxed max-w-3xl">Two lines of theory: how complex quantum systems evolve, and why learning algorithms work.</p>
     </div>
-    <div class="research-card bg-surface-container border border-outline-variant/30 rounded-xl organic-shadow p-9 flex flex-col justify-between min-h-[280px] group" data-filter="qo" onclick="toggleFilter('qo')">
-      <div>
-        <span class="material-symbols-outlined text-secondary text-3xl mb-4 block">lens_blur</span>
-        <h3 class="font-headline text-2xl font-medium text-on-surface mb-3">Quantum Optics &amp; Photonics</h3>
-        <div class="flex gap-2">
-          <span class="font-label text-[10px] text-on-secondary-container px-2.5 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Theory</span>
-          <span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest">Experiment</span>
-        </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">ICLR 2026 &middot; Second author</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">Why wide neural networks train like linear models</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">We trace it to weak correlations between the first and higher derivatives of the network, and bound how far real training departs from the linear picture.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://arxiv.org/abs/2401.04013" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv</a></div>
       </div>
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed mt-4">
-        Integrated quantum gates, directional couplers, spatial mode sorting, optical neural networks, and hybrid QKD.
-      </p>
-    </div>
-    <div class="research-card bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow p-9 flex flex-col justify-between min-h-[280px] group" data-filter="ai" onclick="toggleFilter('ai')">
-      <div>
-        <span class="material-symbols-outlined text-secondary text-3xl mb-4 block">hub</span>
-        <h3 class="font-headline text-2xl font-medium text-on-surface mb-3">AI &amp; Learning Theory</h3>
-        <div class="flex gap-2">
-          <span class="font-label text-[10px] text-on-secondary-container px-2.5 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Theory</span>
-          <span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest">Experiment</span>
-        </div>
+    </article>
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">Physical Review B, 2024 &middot; First author</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">When does a quantum system fail to reach equilibrium?</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">Strong disorder can freeze a many-particle system so that it keeps a memory of its past. We found a complexity measure that locates this transition.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.110.L180101" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">Paper</a></div>
       </div>
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed mt-4">
-        Linearization principles in neural networks, Gaussian mixture classification, sparse coding, and generative models.
-      </p>
+    </article>
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">arXiv 2026 &middot; Second author &middot; With CQT and NTU Singapore</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">Boson sampling as a probe of quantum chaos</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">Interference of several photons in a programmable photonic chip tells chaotic from integrable dynamics, in close agreement with theory.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://arxiv.org/abs/2605.25398" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv</a></div>
+      </div>
+    </article>
     </div>
   </div>
-  <p class="text-xs text-on-tertiary-container text-center italic">Click a research area to filter publications below</p>
+  <div class="mb-14 last:mb-0">
+    <div class="md:flex md:items-baseline md:gap-8 mb-6">
+      <h3 class="font-headline text-2xl md:text-3xl font-medium text-on-surface md:w-1/4 shrink-0 mb-2">Build</h3>
+      <p class="font-body text-on-surface-variant leading-relaxed max-w-3xl">Photonic devices that keep working when fabrication and alignment are imperfect.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <button onclick="openImage('figures/research-mode-sorter.jpg','Mode sorter: input modes, mask, and simulation vs. experiment. Cohen et al., arXiv 2604.14119 (CC BY 4.0)')" class="block w-full bg-surface-container-lowest border-b border-outline-variant/30 cursor-pointer" aria-label="Enlarge figure: One optical plane that sorts spatial modes of light"><img src="figures/research-mode-sorter.jpg" alt="Input modes, phase mask, detection matrix, and simulation versus experiment for the mode sorter" loading="lazy" class="w-full h-52 object-contain p-3"/></button>
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">Optics Express, 2026 &middot; First author &middot; Patent pending</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">One optical plane that sorts spatial modes of light</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">Derived analytically, then built and measured: 96.6% average sorting efficiency with 2.7% cross-talk across three families of four modes.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://opg.optica.org/oe/fulltext.cfm?uri=oe-34-2-1837" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">Paper</a> <a href="https://arxiv.org/abs/2604.14119" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv</a></div>
+      </div>
+    </article>
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <button onclick="openImage('figures/research-cnot.jpg','Layout of the integrated CNOT gate. Piasetzky et al., arXiv 2509.25505 (CC BY 4.0)')" class="block w-full bg-surface-container-lowest border-b border-outline-variant/30 cursor-pointer" aria-label="Enlarge figure: Quantum logic gates that tolerate fabrication errors"><img src="figures/research-cnot.jpg" alt="Waveguide layout of an integrated photonic CNOT gate" loading="lazy" class="w-full h-52 object-contain p-3"/></button>
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">Advanced Quantum Technologies (co-first author) and Optica Quantum (co-author), 2026</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">Quantum logic gates that tolerate fabrication errors</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">Two passive designs for photonic CNOT gates, both tested on chip. Composite couplers cut the mean gate error from 5.5% to 3.0%; robust geometry raised mean fidelity to 93.3%, close to the limit set by the photon source.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/qute.70507" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">Paper (AQT)</a> <a href="https://arxiv.org/abs/2509.25505" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv (CNOT)</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+  <div class="mb-14 last:mb-0">
+    <div class="md:flex md:items-baseline md:gap-8 mb-6">
+      <h3 class="font-headline text-2xl md:text-3xl font-medium text-on-surface md:w-1/4 shrink-0 mb-2">Put to work</h3>
+      <p class="font-body text-on-surface-variant leading-relaxed max-w-3xl">The same way of working, taken onto rooftops, under city streets and into media forensics.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <button onclick="openImage('figures/research-qkd.jpg','Hybrid fiber and free-space QKD link. Cohen, Nahum et al., arXiv 2607.12837 (CC BY 4.0)')" class="block w-full bg-surface-container-lowest border-b border-outline-variant/30 cursor-pointer" aria-label="Enlarge figure: Quantum key distribution from fiber to open air"><img src="figures/research-qkd.jpg" alt="Schematic of the hybrid fiber and free-space quantum key distribution link" loading="lazy" class="w-full h-52 object-contain p-3"/></button>
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">arXiv 2026 &middot; Co-first author</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">Quantum key distribution from fiber to open air</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">A complete link that converts the photon encoding between fiber and free space without measuring it. It generated secure keys over a 90 m rooftop link, day and night, and single photons were also detected over 750 m, below the rate needed for a key.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://arxiv.org/abs/2607.12837" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv</a> <a href="https://www.ynet.co.il/environment-science/article/s1plmk7vme" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">Ynet (Hebrew)</a></div>
+      </div>
+    </article>
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <button onclick="openImage('figures/research-das.jpg','Locating a buried fiber from passing vehicles. Cohen et al., arXiv 2604.10331 (CC BY 4.0)')" class="block w-full bg-surface-container-lowest border-b border-outline-variant/30 cursor-pointer" aria-label="Enlarge figure: Finding buried fiber by listening to traffic"><img src="figures/research-das.jpg" alt="A car driving above a buried fiber-optic cable connected to a sensing unit" loading="lazy" class="w-full h-52 object-contain p-3"/></button>
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">IEEE TGRS, 2026 &middot; First author</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">Finding buried fiber by listening to traffic</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">Vibrations from passing cars locate an underground fiber-optic cable to better than a metre. The same fiber can then monitor city traffic without cameras (Scientific Reports, 2025).</p>
+        <div class="flex gap-4 mt-auto"><a href="https://doi.org/10.1109/TGRS.2026.3729504" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">Paper</a> <a href="https://arxiv.org/abs/2604.10331" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv</a></div>
+      </div>
+    </article>
+    <article class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden flex flex-col">
+      <button onclick="openVideo('videos/sonar.mp4','SONAR: Spectral-Contrastive Audio Residuals')" class="block w-full bg-surface-container-lowest border-b border-outline-variant/30 cursor-pointer" aria-label="Play the SONAR video"><img src="figures/research-sonar.jpg" alt="Illustration of SONAR analysing an audio waveform" loading="lazy" class="w-full h-52 object-contain p-3"/></button>
+      <div class="p-6 md:p-7 flex flex-col flex-1">
+        <p class="font-label text-xs text-secondary mb-2">ICML 2026 &middot; Co-author</p>
+        <h4 class="font-headline text-xl font-medium text-on-surface leading-snug mb-3">Detecting deepfake audio from what generators miss</h4>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">SONAR listens to the faint high frequencies that speech generators reproduce poorly. It reached state-of-the-art results on standard benchmarks and converged four times faster than strong baselines.</p>
+        <div class="flex gap-4 mt-auto"><a href="https://arxiv.org/abs/2511.21325" target="_blank" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">arXiv</a> <button onclick="openVideo('videos/sonar.mp4','SONAR: Spectral-Contrastive Audio Residuals')" class="font-label text-xs text-secondary underline underline-offset-4 hover:text-on-surface">Video</button></div>
+      </div>
+    </article>
+    </div>
+  </div>
 </section>
 
 <!-- Divider -->
@@ -307,11 +350,11 @@ body { background-color: #faf9f7; color: #1a1c1b; }
 <section id="publications" class="py-16 md:py-24">
   <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
     <div>
-      <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Scholarly Archive</span>
-      <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">Publications</h2>
+      <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Publications</span>
+      <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">All papers</h2>
     </div>
     <p class="font-body text-sm text-on-surface-variant">
-      Full list on <a href="https://scholar.google.com/citations?user=7m99nyUAAAAJ&amp;hl=en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">Google Scholar</a> and in my <a href="Khen_Cohen_CV.pdf" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">CV</a>.
+      14 peer-reviewed papers and 6 preprints. Also on <a href="https://scholar.google.com/citations?user=7m99nyUAAAAJ&amp;hl=en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">Google Scholar</a> and in my <a href="Khen_Cohen_CV.pdf" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">CV</a>.
     </p>
   </div>
 
@@ -426,7 +469,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">End-to-End Quantum Key Distribution Across Hybrid Fiber and Free-Space Links with All-Optical Encoding Conversion</h4>
-          <p class="font-body text-sm text-on-surface-variant mb-2"><span class="text-on-surface font-medium">K. Cohen</span>, T. Nahum, M. Tzukran, P. Or, Y. Pilnyak, N. Livneh, H. Eisenberg, Y. Oz, H. Suchowski &middot; <span class="italic">arXiv preprint (2026)</span></p>
+          <p class="font-body text-sm text-on-surface-variant mb-2"><span class="text-on-surface font-medium">K. Cohen</span>*, T. Nahum*, M. Tzukran, P. Or, Y. Pilnyak, N. Livneh, H. Eisenberg, Y. Oz, H. Suchowski &middot; <span class="italic">arXiv preprint (2026)</span></p>
           <div class="flex flex-wrap gap-1.5">
             <span class="font-label text-[9px] px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container uppercase tracking-widest">Optics</span>
             <span class="font-label text-[9px] px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container uppercase tracking-widest">Quantum Info</span>
@@ -439,7 +482,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Distributed Acoustic Sensing for Urban Monitoring: Coverage Thresholds and Percolation</h4>
@@ -454,7 +497,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo qi" data-type="theory experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo qi" data-type="theory experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Boson Sampling as a Probe of Chaotic and Integrable Quantum Dynamics in a Photonic Chip</h4>
@@ -471,7 +514,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="ai" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="ai" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Implicit Binarization via Complex Phase Dynamics in Combinatorial Optimization</h4>
@@ -486,7 +529,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="ai" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="ai" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Weak Correlations as the Underlying Principle for Linearization of Gradient-Based Learning Systems</h4>
@@ -504,7 +547,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="theory experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="theory experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Single Plane Spatial Mode Sorter</h4>
@@ -523,7 +566,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qi" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qi" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2026</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Generalized Type-II Fusion of Cluster States</h4>
@@ -541,7 +584,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo ai" data-type="experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo ai" data-type="experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2025</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">A Fiber-Optic Traffic Monitoring Network Trained with Video Inputs</h4>
@@ -557,7 +600,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo qi" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo qi" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2025</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Robust Photonic Quantum Gates With A Large Number of Waveguide Segments</h4>
@@ -576,7 +619,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2024</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Robust Characterization of Integrated Photonics Directional Couplers</h4>
@@ -594,7 +637,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qi" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qi" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2024</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Complexity Measure Diagnostic of Ergodic to Many-Body Localization Transition</h4>
@@ -612,7 +655,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="ai" data-type="theory">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="ai" data-type="theory">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2024</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Classifying Overlapping Gaussian Mixtures in High Dimensions: From Optimal Classifiers to Neural Nets</h4>
@@ -630,7 +673,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2024</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Temporal Super-Resolution using Multi-Channel Illumination Source</h4>
@@ -648,7 +691,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2023</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Illumination-Based Color Reconstruction for the Dynamic Vision Sensor</h4>
@@ -666,7 +709,7 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         </div>
       </div>
 
-      <div class="pub-row group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
+      <div class="pub-row pub-more group py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-surface-container-low rounded-lg px-4 md:px-6 transition-all duration-500" data-categories="qo" data-type="experiment">
         <div class="md:col-span-2 font-label text-xs text-on-tertiary-container mt-1">2022</div>
         <div class="md:col-span-7">
           <h4 class="font-headline text-xl md:text-2xl font-medium text-on-surface mb-2 group-hover:text-secondary transition-colors">Hardware Analysis for Motion Estimation Task</h4>
@@ -687,76 +730,107 @@ body { background-color: #faf9f7; color: #1a1c1b; }
     </div>
   </div>
 
+  <div class="-mt-8 mb-16 flex flex-col sm:flex-row sm:items-center gap-4 px-4 md:px-6">
+    <button id="pubToggle" onclick="togglePubs()" aria-expanded="false" class="font-label text-sm px-6 py-3 rounded-lg bg-surface-container border border-outline-variant/40 text-on-surface hover:bg-surface-container-high transition-colors">Show all 20 papers</button>
+    <span class="font-body text-xs text-outline">* Equal contribution</span>
+  </div>
+
   <!-- Patents -->
-  <div>
-    <div class="mb-8">
-      <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Intellectual Property</span>
-      <h3 class="font-headline text-2xl md:text-3xl font-medium tracking-tight">Patents</h3>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2026</span><h4 class="font-body font-medium text-on-surface mb-1">Universal Spatial Optical Mode Transformer</h4><span class="font-label text-xs text-outline">US Patent (pending)</span></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2025</span><h4 class="font-body font-medium text-on-surface mb-1">Single Plane Spatial Mode Sorter</h4><span class="font-label text-xs text-outline">US Patent (pending)</span></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2024</span><h4 class="font-body font-medium text-on-surface mb-1">Robust Coupled Waveguides for Quantum Gates</h4><span class="font-label text-xs text-outline">US 63/704,436</span></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2024</span><h4 class="font-body font-medium text-on-surface mb-1">Traffic Monitoring via CNN with Fiber-Optic Sensing</h4><span class="font-label text-xs text-outline">US 63/663,951</span></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2021</span><h4 class="font-body font-medium text-on-surface mb-1">Person Identification in Video</h4><a href="https://patents.google.com/patent/US12236713B2/en" target="_blank" class="font-label text-xs text-secondary underline underline-offset-2 hover:text-on-surface">US12236713B2</a></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2021</span><h4 class="font-body font-medium text-on-surface mb-1">Dynamic Vision Sensor Color Camera</h4><a href="https://patents.google.com/patent/US12167153B2/en" target="_blank" class="font-label text-xs text-secondary underline underline-offset-2 hover:text-on-surface">US12167153B2</a></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2021</span><h4 class="font-body font-medium text-on-surface mb-1">High-Frequency Sensitive Neural Network</h4><a href="https://patents.google.com/patent/US20240281642A1/en" target="_blank" class="font-label text-xs text-secondary underline underline-offset-2 hover:text-on-surface">US20240281642A1</a></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2021</span><h4 class="font-body font-medium text-on-surface mb-1">Temporal Super-Resolution</h4><a href="https://patents.google.com/patent/US20240264308A1/en" target="_blank" class="font-label text-xs text-secondary underline underline-offset-2 hover:text-on-surface">US20240264308A1</a></div>
-      <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300"><span class="font-label text-xs text-secondary mb-2 block">2020</span><h4 class="font-body font-medium text-on-surface mb-1">Dynamic Identity Authentication</h4><a href="https://patents.google.com/patent/US20230306094A1/en" target="_blank" class="font-label text-xs text-secondary underline underline-offset-2 hover:text-on-surface">US20230306094A1</a></div>
-    </div>
+  <div id="patents">
+    <h3 class="font-headline text-2xl md:text-3xl font-medium tracking-tight mb-2">Patents</h3>
+    <p class="font-body text-sm text-on-surface-variant mb-6">Nine inventions in optics, imaging and sensing. Year of first filing.</p>
+    <ul class="border-t border-outline-variant/30">
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2026</span><span class="font-body text-sm text-on-surface">Universal Spatial Optical Mode Transformer</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right">US, pending</span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2025</span><span class="font-body text-sm text-on-surface">Single Plane Spatial Mode Sorter</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right">US, pending</span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><span class="font-body text-sm text-on-surface">Robust Coupled Waveguides for Quantum Gates</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right">US 63/704,436</span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><span class="font-body text-sm text-on-surface">Traffic Monitoring via CNN with Fiber-Optic Sensing</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right">US 63/663,951</span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2021</span><span class="font-body text-sm text-on-surface">Person Identification in Video</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right"><a href="https://patents.google.com/patent/US12236713B2/en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">Granted, US 12,236,713</a></span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2021</span><span class="font-body text-sm text-on-surface">Dynamic Vision Sensor Color Camera</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right"><a href="https://patents.google.com/patent/US12167153B2/en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">Granted, US 12,167,153</a></span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2021</span><span class="font-body text-sm text-on-surface">High-Frequency Sensitive Neural Network</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right"><a href="https://patents.google.com/patent/US20240281642A1/en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">US 2024/0281642 A1</a></span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2021</span><span class="font-body text-sm text-on-surface">Temporal Super-Resolution</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right"><a href="https://patents.google.com/patent/US20240264308A1/en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">US 2024/0264308 A1</a></span></li>
+      <li class="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[3.5rem_1fr_auto] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2020</span><span class="font-body text-sm text-on-surface">Dynamic Identity Authentication</span><span class="col-start-2 sm:col-start-3 font-label text-xs text-outline sm:text-right"><a href="https://patents.google.com/patent/US20230306094A1/en" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">US 2023/0306094 A1</a></span></li>
+    </ul>
   </div>
 </section>
 
 <!-- Divider -->
 <div class="w-full h-px bg-outline-variant/40"></div>
 
-<!-- ═══ TALKS ═══ -->
-<section id="talks" class="py-16 md:py-24">
+<!-- ═══ VENTURE ═══ -->
+<section id="venture" class="py-16 md:py-24">
   <div class="mb-10">
-    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Presentations</span>
-    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">Talks &amp; Conferences</h2>
+    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Company</span>
+    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">Dtect Labs: from a research lab to a company</h2>
   </div>
-  <div class="mb-6 flex flex-col sm:flex-row gap-6 items-center bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow p-6">
-    <img src="figures/withHaldane.jpeg" alt="Khen Cohen with Prof. Duncan Haldane in Singapore" loading="lazy" onclick="openImage('figures/withHaldane.jpeg','With Prof. F. Duncan M. Haldane — Nobel Laureate in Physics (2016) — at the Global Young Scientists Summit, Singapore (2024)')" class="w-40 sm:w-44 aspect-[9/16] object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"/>
-    <div>
-      <span class="font-label text-[10px] text-secondary uppercase tracking-widest mb-2 block">Global Young Scientists Summit &middot; Singapore</span>
-      <h3 class="font-headline text-2xl font-medium text-on-surface mb-2">With a Nobel Laureate</h3>
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed">A memorable conversation with Prof. F. Duncan M. Haldane &mdash; Nobel Laureate in Physics (2016) &mdash; during the Global Young Scientists Summit in Singapore, 2024.</p>
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-start">
+    <a href="https://dtectlabs.com/" target="_blank" class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/30 rounded-xl flex items-center justify-center p-12 no-underline"><img src="figures/dtect-labs-logo.png" alt="Dtect Labs" class="w-full max-w-[240px] h-auto"/></a>
+    <div class="md:col-span-3">
+      <p class="font-body text-on-surface-variant leading-relaxed mb-6">Dtect (formerly DTect Vision) grew out of a university research lab. I co-founded it in 2020 and led its hardware and camera team. Since 2023, alongside the PhD, I head its research part-time. The company builds forensic AI that checks whether images, video, audio and documents are authentic.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+      <div><h3 class="font-body font-medium text-on-surface mb-1">Published science alongside the product</h3><p class="font-body text-sm text-on-surface-variant leading-relaxed">Our work on coded light and motion (<a href="https://www.mdpi.com/1424-8220/24/3/857" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">Sensors, 2024</a>) recovers motion an ordinary camera misses. A patent application covers the method, which helps forensic checks that depend on how things move.</p></div>
+      <div><h3 class="font-body font-medium text-on-surface mb-1">Read the research notes</h3><p class="font-body text-sm text-on-surface-variant leading-relaxed">I write about this work for a general technical audience at <a href="https://dtectlabs.com/research/" target="_blank" class="text-secondary underline underline-offset-4 hover:text-on-surface">dtectlabs.com/research</a>.</p></div>
+      </div>
+      <p class="font-body text-sm text-on-surface-variant">Co-founders: Dor Shkedi (CEO), Roee Dar (CTO), Prof. David Mendlovic and Prof. Dan Raviv.</p>
     </div>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2026</span><div><span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest mb-2 inline-block">Poster</span><h4 class="font-body font-medium text-on-surface">Niels Bohr Quantum Summer School</h4><p class="text-sm text-on-surface-variant">Copenhagen, Denmark</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2025</span><div><span class="font-label text-[10px] text-on-secondary-container px-2.5 py-1 bg-secondary-container rounded-full uppercase tracking-widest mb-2 inline-block">Oral</span><h4 class="font-body font-medium text-on-surface">QERNEL Quantum Conference</h4><p class="text-sm text-on-surface-variant">Bar Ilan University, Israel</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2025</span><div><span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest mb-2 inline-block">Poster</span><h4 class="font-body font-medium text-on-surface">Sensing with Quantum Light</h4><p class="text-sm text-on-surface-variant">Bad Honnef, Germany</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2024</span><div><span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest mb-2 inline-block">Poster</span><h4 class="font-body font-medium text-on-surface">ML Theory Summer School</h4><p class="text-sm text-on-surface-variant">Princeton University, USA</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2024</span><div><span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest mb-2 inline-block">Poster</span><h4 class="font-body font-medium text-on-surface">Frontiers in Physics Conference</h4><p class="text-sm text-on-surface-variant">LMU Munich, Germany</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2024</span><div><span class="font-label text-[10px] text-on-secondary-container px-2.5 py-1 bg-secondary-container rounded-full uppercase tracking-widest mb-2 inline-block">Participant</span><h4 class="font-body font-medium text-on-surface">Global Young Scientists Summit</h4><p class="text-sm text-on-surface-variant">Singapore</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2024</span><div><span class="font-label text-[10px] text-on-surface-variant px-2.5 py-1 bg-surface-container-highest rounded-full uppercase tracking-widest mb-2 inline-block">Conference</span><h4 class="font-body font-medium text-on-surface">ML for Quantum Technology</h4><p class="text-sm text-on-surface-variant">Max Planck Institute, Germany</p></div></div>
-    <div class="group bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 hover:bg-surface-container transition-colors duration-300 flex gap-6 items-start"><span class="font-label text-secondary text-sm font-semibold min-w-[40px]">2024</span><div><span class="font-label text-[10px] text-on-secondary-container px-2.5 py-1 bg-secondary-container rounded-full uppercase tracking-widest mb-2 inline-block">Oral</span><h4 class="font-body font-medium text-on-surface">Quantum Day &mdash; Cyber Week</h4><p class="text-sm text-on-surface-variant">Tel Aviv University, Israel</p></div></div>
   </div>
 </section>
 
 <!-- Divider -->
 <div class="w-full h-px bg-outline-variant/40"></div>
 
-<!-- ═══ NEWS ═══ -->
+<!-- ═══ TEACHING ═══ -->
+<section id="teaching" class="py-16 md:py-24">
+  <div class="mb-10">
+    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Teaching and mentoring</span>
+    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">Lecturer, and advisor to more than 60 students</h2>
+    <p class="font-body text-on-surface-variant leading-relaxed mt-4 max-w-3xl">I teach at Tel Aviv University's Faculty of Engineering and supervise final-year B.Sc. projects. The six projects below each placed in the faculty's top three, out of about 200. One grew into a journal paper: the two fiber-calibration students are co-authors of our IEEE TGRS article.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="border-t border-outline-variant/40 pt-4"><p class="font-label text-xs text-secondary mb-1">Lecturer, 2025&ndash;present</p><h3 class="font-body font-medium text-on-surface">Imaging Systems and Optical Signal Processing</h3><p class="font-body text-sm text-on-surface-variant">Teaching assistant, 2021&ndash;2025</p></div>
+    <div class="border-t border-outline-variant/40 pt-4"><p class="font-label text-xs text-secondary mb-1">Teaching assistant and lecturer, 2021&ndash;2022</p><h3 class="font-body font-medium text-on-surface">Classical Optics</h3><p class="font-body text-sm text-on-surface-variant">Tel Aviv University</p></div>
+    <div class="border-t border-outline-variant/40 pt-4"><p class="font-label text-xs text-secondary mb-1">Teaching assistant, 2019&ndash;2020</p><h3 class="font-body font-medium text-on-surface">Waves Transmission and Distributed Systems</h3><p class="font-body text-sm text-on-surface-variant">Class of 140 students</p></div>
+  </div>
+  <h3 class="font-headline text-2xl font-medium mb-5">Projects that placed in the top three</h3>
+  <div class="flex items-start overflow-x-auto snap-x gap-4 -mx-5 px-5 pb-4 lg:grid lg:grid-cols-3 lg:gap-5 lg:mx-0 lg:px-0 lg:overflow-visible">
+    <button onclick="openImage('figures/p6.jpg','Single-Qubit Calibration with an AI Agent — N. Bar Yosef &amp; E. Elzweig (Advisors: K. Cohen, G. Sivan), 2025')" class="shrink-0 w-[78%] sm:w-[44%] lg:w-auto snap-start group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
+      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p6.jpg" alt="Single-Qubit Calibration with an AI Agent poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
+      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Single-Qubit Calibration with an AI Agent</h3><p class="font-body text-xs text-on-surface-variant mt-1">N. Bar Yosef &amp; E. Elzweig &middot; 2025</p></div>
+    </button>
+    <button onclick="openImage('figures/p1.jpg','Implementation of a Free-Space Quantum Key Distribution Protocol — R. Bar-On &amp; A. Erez (Advisor: K. Cohen), 2024')" class="shrink-0 w-[78%] sm:w-[44%] lg:w-auto snap-start group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
+      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p1.jpg" alt="Free-Space Quantum Key Distribution poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
+      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Free-Space Quantum Key Distribution</h3><p class="font-body text-xs text-on-surface-variant mt-1">R. Bar-On &amp; A. Erez &middot; 2024</p></div>
+    </button>
+    <button onclick="openImage('figures/p2.jpg','Automated Fiber-Optic &amp; Camera Calibration for Distributed Acoustic Sensing — O. Nissan &amp; N. Nissan (Advisors: K. Cohen, A. Lellouch), 2023')" class="shrink-0 w-[78%] sm:w-[44%] lg:w-auto snap-start group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
+      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p2.jpg" alt="Automated FOS and Camera Calibration poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
+      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Automated Fiber &amp; Camera Calibration for DAS</h3><p class="font-body text-xs text-on-surface-variant mt-1">O. Nissan &amp; N. Nissan &middot; 2023</p></div>
+    </button>
+    <button onclick="openImage('figures/p3.jpg','Single-Camera Laser Calibration via Deep Learning &amp; Speckle Imaging — A. Asher &amp; B. Zahavi (Advisors: K. Cohen, O. Kfir), 2022')" class="shrink-0 w-[78%] sm:w-[44%] lg:w-auto snap-start group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
+      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p3.jpg" alt="Laser Calibration poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
+      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Single-Camera Laser Calibration via Deep Learning</h3><p class="font-body text-xs text-on-surface-variant mt-1">A. Asher &amp; B. Zahavi &middot; 2022</p></div>
+    </button>
+    <button onclick="openImage('figures/p4.jpg','Traffic Monitoring with Fiber-Optic Seismology — O. Matoki &amp; R. Mazuz (Advisors: A. Lellouch, K. Cohen), 2021')" class="shrink-0 w-[78%] sm:w-[44%] lg:w-auto snap-start group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
+      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p4.jpg" alt="Traffic monitoring with fiber-optic seismology poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
+      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Traffic Monitoring with Fiber-Optic Seismology</h3><p class="font-body text-xs text-on-surface-variant mt-1">O. Matoki &amp; R. Mazuz &middot; 2021</p></div>
+    </button>
+    <button onclick="openImage('figures/p5.jpg','Improvement of Thermal Imaging Quality and Mapping to RGB — S. Moshe &amp; B. Hacham (Advisor: K. Cohen), 2021')" class="shrink-0 w-[78%] sm:w-[44%] lg:w-auto snap-start group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
+      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p5.jpg" alt="Thermal imaging to RGB poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
+      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Thermal-to-RGB Image Translation</h3><p class="font-body text-xs text-on-surface-variant mt-1">S. Moshe &amp; B. Hacham &middot; 2021</p></div>
+    </button>
+  </div>
+
+  <p class="font-body text-on-surface-variant mt-8">TAU student looking for a final-year project in optics, quantum or imaging? <a href="mailto:khencohen@mail.tau.ac.il?subject=Final-year%20project" class="text-secondary underline underline-offset-4 hover:text-on-surface">Write to me</a>.</p>
+</section>
+
+<!-- Divider -->
+<div class="w-full h-px bg-outline-variant/40"></div>
+
+<!-- ═══ NEWS & TALKS ═══ -->
 <section id="news" class="py-16 md:py-24">
   <div class="mb-10">
-    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Media</span>
-    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">In the News</h2>
+    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">News and talks</span>
+    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">In the press and at conferences</h2>
   </div>
-  <a href="https://dtectlabs.com/" target="_blank" rel="noopener" class="group mb-6 flex flex-col md:flex-row bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500 no-underline">
-    <div class="md:w-2/5 bg-surface-container-lowest flex items-center justify-center p-10 md:p-12 border-b md:border-b-0 md:border-r border-outline-variant/30">
-      <img src="figures/dtect-labs-logo.png" alt="Dtect Labs" class="w-full max-w-[260px] h-auto group-hover:scale-105 transition-transform duration-700"/>
-    </div>
-    <div class="md:w-3/5 p-8 md:p-10 flex flex-col justify-center">
-      <span class="font-label text-[10px] text-secondary uppercase tracking-widest mb-3 block">Venture &middot; Co-Founder &amp; Head of Research</span>
-      <h3 class="font-headline text-2xl md:text-3xl font-medium text-on-surface group-hover:text-secondary transition-colors mb-3">Co-founding Dtect Labs &mdash; building modern truth engines</h3>
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed">I co-founded Dtect Labs, where I lead research as Head of Research. We build forensic AI infrastructure that authenticates images, video, audio and documents &mdash; detecting AI generation, manipulation and other forensic signals, with algorithms tailored to each customer and lightweight models that run on edge devices.</p>
-      <span class="font-label text-xs text-secondary mt-5 inline-flex items-center gap-1">dtectlabs.com <span class="material-symbols-outlined text-[16px]">arrow_outward</span></span>
-    </div>
-  </a>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
     <a href="https://www.ynet.co.il/environment-science/article/s1plmk7vme" target="_blank" rel="noopener" class="group bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500 no-underline block">
       <div class="aspect-video overflow-hidden">
         <img src="https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/08/19/SygC00JXDzl/SygC00JXDzl_0_0_850_479_0_large.jpg" alt="Khen Cohen and Prof. Yaron Oz" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
@@ -764,12 +838,12 @@ body { background-color: #faf9f7; color: #1a1c1b; }
       <div class="p-8">
         <span class="font-label text-[10px] text-secondary uppercase tracking-widest mb-3 block">Ynet &middot; August 2026 &middot; Hebrew</span>
         <h3 class="font-headline text-2xl font-medium text-on-surface group-hover:text-secondary transition-colors mb-3">A Complete Quantum Key Distribution System, Demonstrated for the First Time</h3>
-        <p class="font-body text-sm text-on-surface-variant leading-relaxed">TAU researchers demonstrated an end-to-end QKD system that converts the encoding of quantum information between an optical fiber and a free-space link &mdash; without measuring the information or compromising its security. The system operated over distances of up to 750 metres under changing atmospheric conditions.</p>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed">TAU researchers demonstrated an end-to-end QKD system that converts the encoding of quantum information between an optical fiber and a free-space link &mdash; without measuring the information or compromising its security. It was tested on campus rooftops under changing atmospheric conditions, day and night.</p>
       </div>
     </a>
     <a href="https://www.tau.ac.il/research/seismic-tel-aviv" target="_blank" class="group bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500 no-underline block">
       <div class="aspect-video overflow-hidden">
-        <img src="https://www.tau.ac.il/sites/default/files/styles/reaserch_main_image_580_x_330/public/tlv-cars580.jpg" alt="Seismic Tel Aviv" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+        <img onerror="this.parentElement.style.display='none'" src="https://www.tau.ac.il/sites/default/files/styles/reaserch_main_image_580_x_330/public/tlv-cars580.jpg" alt="Seismic Tel Aviv" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
       </div>
       <div class="p-8">
         <span class="font-label text-[10px] text-secondary uppercase tracking-widest mb-3 block">Tel Aviv University</span>
@@ -777,6 +851,25 @@ body { background-color: #faf9f7; color: #1a1c1b; }
         <p class="font-body text-sm text-on-surface-variant leading-relaxed">TAU researchers use fiber-optic seismic sensors beneath city streets to anonymously monitor traffic &mdash; a "seismic Waze" that provides comprehensive data without cameras or personal identification.</p>
       </div>
     </a>
+  </div>
+  <div id="talks" class="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-10 mt-14 items-start">
+    <div>
+      <h3 class="font-headline text-2xl font-medium mb-4">Talks and conferences</h3>
+      <ul class="border-t border-outline-variant/30 lg:columns-2 lg:gap-10 talk-list">
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2026</span><div><span class="font-body text-sm font-medium text-on-surface">Niels Bohr Quantum Summer School</span><span class="font-body text-sm text-on-surface-variant block">Poster &middot; Copenhagen, Denmark</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2025</span><div><span class="font-body text-sm font-medium text-on-surface">QERNEL Quantum Conference</span><span class="font-body text-sm text-on-surface-variant block">Talk &middot; Bar-Ilan University, Israel</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2025</span><div><span class="font-body text-sm font-medium text-on-surface">Sensing with Quantum Light</span><span class="font-body text-sm text-on-surface-variant block">Poster &middot; Bad Honnef, Germany</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><div><span class="font-body text-sm font-medium text-on-surface">Quantum Day, Cyber Week</span><span class="font-body text-sm text-on-surface-variant block">Talk &middot; Tel Aviv University, Israel</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><div><span class="font-body text-sm font-medium text-on-surface">ML Theory Summer School</span><span class="font-body text-sm text-on-surface-variant block">Poster &middot; Princeton University, USA</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><div><span class="font-body text-sm font-medium text-on-surface">Frontiers in Physics</span><span class="font-body text-sm text-on-surface-variant block">Poster &middot; LMU Munich, Germany</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><div><span class="font-body text-sm font-medium text-on-surface">Machine Learning for Quantum Technology</span><span class="font-body text-sm text-on-surface-variant block">Participant &middot; Max Planck Institute, Germany</span></div></li>
+      <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-3 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><div><span class="font-body text-sm font-medium text-on-surface">Global Young Scientists Summit</span><span class="font-body text-sm text-on-surface-variant block">Invited participant &middot; Singapore</span></div></li>
+      </ul>
+    </div>
+    <figure class="max-w-[200px]">
+      <img src="figures/withHaldane.jpeg" alt="Khen Cohen with Prof. Duncan Haldane in Singapore" loading="lazy" onclick="openImage('figures/withHaldane.jpeg','With Prof. F. Duncan M. Haldane, Nobel Laureate in Physics (2016), at the Global Young Scientists Summit, Singapore')" class="w-full aspect-[3/4] object-cover rounded-lg cursor-pointer"/>
+      <figcaption class="font-body text-xs text-on-surface-variant mt-2 leading-relaxed">With Prof. Duncan Haldane (Nobel Prize in Physics, 2016) at the Global Young Scientists Summit, Singapore.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -787,75 +880,35 @@ body { background-color: #faf9f7; color: #1a1c1b; }
 <section id="background" class="py-16 md:py-24">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
     <div>
-      <h2 class="font-headline text-2xl md:text-3xl font-medium mb-10 flex items-center gap-4"><span class="h-px w-12 bg-secondary"></span> Education</h2>
+      <h2 class="font-headline text-2xl md:text-3xl font-medium mb-10 flex items-center gap-4">Education</h2>
       <div class="space-y-10">
-        <div><p class="font-label text-xs text-secondary mb-1">2023 &mdash; Present</p><h3 class="text-xl font-semibold text-on-surface">Ph.D. in Physics &mdash; Quantum Information &amp; Technology</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Advisor: Prof. Yaron Oz</p><div class="flex flex-wrap gap-2 mt-3"><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">VATAT Doctoral '25</span><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Milner '24</span><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">GYSS Singapore '24</span><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Shmeltzer '24</span></div></div>
-        <div><p class="font-label text-xs text-secondary mb-1">2022 &mdash; 2023</p><h3 class="text-xl font-semibold text-on-surface">MBA &mdash; Coller School of Management</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Summa Cum Laude</p><p class="text-sm text-on-tertiary-container mt-1 italic">Dean's List. San Diego Immersion Program.</p></div>
-        <div><p class="font-label text-xs text-secondary mb-1">2019 &mdash; 2022</p><h3 class="text-xl font-semibold text-on-surface">M.Sc. in Electrical Engineering</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Summa Cum Laude &middot; Advisor: Prof. David Mendlovic</p><p class="text-sm text-on-tertiary-container mt-1 italic">Thesis: Hardware Analysis and Temporal Super Resolution for Motion Estimation.</p><div class="flex flex-wrap gap-2 mt-3"><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">KLA Prize '22</span><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Electro-optics '21</span><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Weinstein '21</span></div></div>
-        <div><p class="font-label text-xs text-secondary mb-1">2015 &mdash; 2019</p><h3 class="text-xl font-semibold text-on-surface">B.Sc. in Electrical Engineering &amp; B.Sc. in Physics</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Magna Cum Laude &middot; Top 3%</p><p class="text-sm text-on-tertiary-container mt-1 italic">Double degree. Research in silicon photonics at the Nano-Femto Lab (Prof. Haim Suchowski).</p><div class="flex flex-wrap gap-2 mt-3"><span class="font-label text-[10px] text-on-secondary-container px-3 py-1 bg-secondary-container rounded-full uppercase tracking-widest">Dean's List &times;4</span></div></div>
+        <div><p class="font-label text-xs text-secondary mb-1">2023 &ndash; 2028 (expected)</p><h3 class="text-xl font-semibold text-on-surface">Ph.D. in Physics</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Quantum information and optics &middot; Advisor: Prof. Yaron Oz</p></div>
+        <div><p class="font-label text-xs text-secondary mb-1">2022 &ndash; 2023</p><h3 class="text-xl font-semibold text-on-surface">MBA, Coller School of Management</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Summa Cum Laude</p><p class="text-sm text-on-tertiary-container mt-1 italic">Dean's List. San Diego Immersion Program.</p></div>
+        <div><p class="font-label text-xs text-secondary mb-1">2019 &ndash; 2022</p><h3 class="text-xl font-semibold text-on-surface">M.Sc. in Electrical Engineering</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Summa Cum Laude &middot; Advisor: Prof. David Mendlovic</p><p class="text-sm text-on-tertiary-container mt-1 italic">Thesis: Hardware Analysis and Temporal Super Resolution for Motion Estimation.</p></div>
+        <div><p class="font-label text-xs text-secondary mb-1">2015 &ndash; 2019</p><h3 class="text-xl font-semibold text-on-surface">B.Sc. in Electrical Engineering &amp; B.Sc. in Physics</h3><p class="text-on-surface-variant">Tel Aviv University &middot; Magna Cum Laude &middot; Top 3% &middot; Dean's List</p><p class="text-sm text-on-tertiary-container mt-1 italic">Double degree. Research in silicon photonics at the Nano-Femto Lab (Prof. Haim Suchowski).</p></div>
       </div>
     </div>
     <div>
       <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-10 lg:p-12 mb-12">
         <h2 class="font-headline text-2xl md:text-3xl font-medium mb-8">Experience</h2>
         <div class="space-y-8">
-          <div class="flex gap-6 items-start"><span class="font-headline text-secondary text-xl">01</span><div><h4 class="font-semibold text-on-surface"><a href="https://dtectlabs.com/" target="_blank" class="text-on-surface hover:text-secondary no-underline">Dtect Labs</a> <span class="font-normal text-sm text-on-surface-variant">(formerly DTect Vision)</span></h4><p class="text-sm text-on-surface-variant italic">Co-Founder &middot; Head of Research (previously Hardware &amp; Camera Team Lead) &middot; 2020&ndash;Present</p><p class="text-sm text-on-surface-variant mt-2">Co-founded with Prof. David Mendlovic and Prof. Dan Raviv. Led hardware development and patent portfolio. TAU Ventures Accelerator.</p></div></div>
-          <div class="flex gap-6 items-start"><span class="font-headline text-secondary text-xl">02</span><div><h4 class="font-semibold text-on-surface">Apple Inc.</h4><p class="text-sm text-on-surface-variant italic">Student Physical Design Engineer &middot; Herzliya &middot; 2017&ndash;2019</p><p class="text-sm text-on-surface-variant mt-2">High-performance chip design at Apple's Israel R&amp;D center.</p></div></div>
+          <div class="flex gap-6 items-start"><div><h4 class="font-semibold text-on-surface"><a href="https://dtectlabs.com/" target="_blank" class="text-on-surface hover:text-secondary no-underline">Dtect Labs</a> <span class="font-normal text-sm text-on-surface-variant">(formerly DTect Vision)</span></h4><p class="text-sm text-on-surface-variant italic">Co-Founder and Head of Research &middot; 2020&ndash;present (part-time since 2023)</p><p class="text-sm text-on-surface-variant mt-2">Led the hardware and camera team and contributed to its patents; now heads research. TAU Ventures accelerator, 2021.</p></div></div>
+          <div class="flex gap-6 items-start"><div><h4 class="font-semibold text-on-surface">Apple Inc.</h4><p class="text-sm text-on-surface-variant italic">Student Physical Design Engineer &middot; Herzliya &middot; 2017&ndash;2019</p><p class="text-sm text-on-surface-variant mt-2">High-performance chip design at Apple's Israel R&amp;D center.</p></div></div>
         </div>
       </div>
       <div>
-        <h2 class="font-headline text-2xl md:text-3xl font-medium mb-8">Teaching &amp; Mentoring</h2>
-        <div class="space-y-4">
-          <div class="flex gap-4 items-center"><span class="font-label text-[10px] text-secondary uppercase tracking-widest min-w-[80px]">Lecturer</span><div><h4 class="font-body font-medium text-on-surface text-sm">Imaging Systems and Optical Signal Processing</h4><p class="text-xs text-on-surface-variant">2025 &ndash; Present &middot; Tel Aviv University</p></div></div>
-          <div class="flex gap-4 items-center"><span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest min-w-[80px]">TA / Lect.</span><div><h4 class="font-body font-medium text-on-surface text-sm">Classical Optics</h4><p class="text-xs text-on-surface-variant">2021 &ndash; 2022</p></div></div>
-          <div class="flex gap-4 items-center"><span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest min-w-[80px]">TA / Lect.</span><div><h4 class="font-body font-medium text-on-surface text-sm">Imaging Systems and Optical Signal Processing</h4><p class="text-xs text-on-surface-variant">2021 &ndash; 2025</p></div></div>
-          <div class="flex gap-4 items-center"><span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest min-w-[80px]">TA</span><div><h4 class="font-body font-medium text-on-surface text-sm">Waves Transmission and Distributed Systems</h4><p class="text-xs text-on-surface-variant">2019 &ndash; 2020</p></div></div>
-        </div>
+        <h2 class="font-headline text-2xl md:text-3xl font-medium mb-6">Honors</h2>
+        <ul class="border-t border-outline-variant/30">
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-2.5 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2025</span><span class="font-body text-sm text-on-surface">VATAT Scholarship for outstanding doctoral students in data science</span></li>
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-2.5 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><span class="font-body text-sm text-on-surface">Milner Scholarship for Excellence in PhD studies</span></li>
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-2.5 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2024</span><span class="font-body text-sm text-on-surface">Shmeltzer Institute Prize for innovation in transportation</span></li>
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-2.5 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2022</span><span class="font-body text-sm text-on-surface">KLA Prize for excellence in research</span></li>
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-2.5 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2021</span><span class="font-body text-sm text-on-surface">Electro-Optics Fund Award</span></li>
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 py-2.5 border-b border-outline-variant/30"><span class="font-label text-xs text-secondary pt-0.5">2021</span><span class="font-body text-sm text-on-surface">Weinstein Institute for Signal Processing Prize</span></li>
+        </ul>
       </div>
     </div>
   </div>
-</section>
-
-<!-- Divider -->
-<div class="w-full h-px bg-outline-variant/40"></div>
-
-<!-- ═══ MENTORING / STUDENT PROJECTS ═══ -->
-<section id="mentoring" class="py-16 md:py-24">
-  <div class="mb-10">
-    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Mentoring</span>
-    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">Student Projects I've Supervised</h2>
-    <p class="font-body text-on-surface-variant leading-relaxed mt-4 max-w-3xl">
-      Mentoring students is one of the most rewarding parts of academic life. I've supervised over 60 undergraduate students in their final-year projects &mdash; several of the projects placed among the top 3 out of ~200 across the faculty. A selection below (click any poster to enlarge).
-    </p>
-  </div>
-
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    <button onclick="openImage('figures/p6.jpg','Single-Qubit Calibration with an AI Agent — N. Bar Yosef &amp; E. Elzweig (Advisors: K. Cohen, G. Sivan), 2025')" class="group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
-      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p6.jpg" alt="Single-Qubit Calibration with an AI Agent poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
-      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Single-Qubit Calibration with an AI Agent</h3><p class="font-body text-xs text-on-surface-variant mt-1">N. Bar Yosef &amp; E. Elzweig &middot; 2025</p></div>
-    </button>
-    <button onclick="openImage('figures/p1.jpg','Implementation of a Free-Space Quantum Key Distribution Protocol — R. Bar-On &amp; A. Erez (Advisor: K. Cohen), 2024')" class="group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
-      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p1.jpg" alt="Free-Space Quantum Key Distribution poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
-      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Free-Space Quantum Key Distribution</h3><p class="font-body text-xs text-on-surface-variant mt-1">R. Bar-On &amp; A. Erez &middot; 2024</p></div>
-    </button>
-    <button onclick="openImage('figures/p2.jpg','Automated Fiber-Optic &amp; Camera Calibration for Distributed Acoustic Sensing — O. Nissan &amp; N. Nissan (Advisors: K. Cohen, A. Lellouch), 2023')" class="group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
-      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p2.jpg" alt="Automated FOS and Camera Calibration poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
-      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Automated Fiber &amp; Camera Calibration for DAS</h3><p class="font-body text-xs text-on-surface-variant mt-1">O. Nissan &amp; N. Nissan &middot; 2023</p></div>
-    </button>
-    <button onclick="openImage('figures/p3.jpg','Single-Camera Laser Calibration via Deep Learning &amp; Speckle Imaging — A. Asher &amp; B. Zahavi (Advisors: K. Cohen, O. Kfir), 2022')" class="group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
-      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p3.jpg" alt="Laser Calibration poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
-      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Single-Camera Laser Calibration via Deep Learning</h3><p class="font-body text-xs text-on-surface-variant mt-1">A. Asher &amp; B. Zahavi &middot; 2022</p></div>
-    </button>
-    <button onclick="openImage('figures/p4.jpg','Traffic Monitoring with Fiber-Optic Seismology — O. Matoki &amp; R. Mazuz (Advisors: A. Lellouch, K. Cohen), 2021')" class="group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
-      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p4.jpg" alt="Traffic monitoring with fiber-optic seismology poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
-      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Traffic Monitoring with Fiber-Optic Seismology</h3><p class="font-body text-xs text-on-surface-variant mt-1">O. Matoki &amp; R. Mazuz &middot; 2021</p></div>
-    </button>
-    <button onclick="openImage('figures/p5.jpg','Improvement of Thermal Imaging Quality and Mapping to RGB — S. Moshe &amp; B. Hacham (Advisor: K. Cohen), 2021')" class="group text-left bg-surface-container-low border border-outline-variant/30 rounded-xl organic-shadow overflow-hidden hover:-translate-y-1 transition-all duration-500">
-      <div class="aspect-[1400/979] overflow-hidden bg-surface-container"><img src="figures/p5.jpg" alt="Thermal imaging to RGB poster" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"/></div>
-      <div class="p-5"><h3 class="font-headline text-lg font-medium text-on-surface group-hover:text-secondary transition-colors leading-snug">Thermal-to-RGB Image Translation</h3><p class="font-body text-xs text-on-surface-variant mt-1">S. Moshe &amp; B. Hacham &middot; 2021</p></div>
-    </button>
-  </div>
-
 </section>
 
 <!-- Divider -->
@@ -863,64 +916,31 @@ body { background-color: #faf9f7; color: #1a1c1b; }
 
 <!-- ═══ COLLABORATORS ═══ -->
 <section class="py-16 md:py-24">
-  <h2 class="font-headline text-2xl md:text-3xl font-medium mb-8">Collaborators</h2>
-  <div class="flex flex-wrap gap-3">
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Yaron Oz <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Haim Suchowski <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. David Mendlovic <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Ady Arie <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Meir Feder <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Dan Raviv <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Dr. Ariel Lellouch <span class="text-outline text-xs ml-1">TAU Geophysics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Dr. Itay Hen <span class="text-outline text-xs ml-1">USC / ISI</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Dr. De-Liang Zhong <span class="text-outline text-xs ml-1">Imperial College London</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Kwek Leong Chuan <span class="text-outline text-xs ml-1">NUS / CQT</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Alon Baabad <span class="text-outline text-xs ml-1">TAU</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Jonatan Piasetzky <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Amit Rotem <span class="text-outline text-xs ml-1">HUJI</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Yehonatan Drori <span class="text-outline text-xs ml-1">Caltech</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Yuval Warshavsky <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Ori Shem-Ur <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Noam Rimock <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Noam Levi <span class="text-outline text-xs ml-1">TAU Physics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Mark Glass <span class="text-outline text-xs ml-1">TAU</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Ido Nitzan Hidekel <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Gal Lifshitz <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Gal Hodeda <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Emmanuel Almog <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Omer Hershko <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Homer Levy <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Yoav Yosif-Or <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Liav Hen <span class="text-outline text-xs ml-1">TAU Geophysics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Ofir Nissan <span class="text-outline text-xs ml-1">TAU Geophysics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Natanel Nissan <span class="text-outline text-xs ml-1">TAU Geophysics</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Jonatan Ostrometzky <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Yanay Katz-Danan <span class="text-outline text-xs ml-1">TAU EE</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Prof. Ai Qun Liu <span class="text-outline text-xs ml-1">NTU, Singapore</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Dr. Victor M. Bastidas <span class="text-outline text-xs ml-1">NTT Research</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Yuancheng Zhan <span class="text-outline text-xs ml-1">NUS, Singapore</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Norman T. W. Koo <span class="text-outline text-xs ml-1">NUS, Singapore</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Kian Hwee Lim <span class="text-outline text-xs ml-1">NUS, Singapore</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Hui Zhang <span class="text-outline text-xs ml-1">NUS, Singapore</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Lingxiao Wan <span class="text-outline text-xs ml-1">NUS, Singapore</span></span>
-    <span class="px-5 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-full text-on-surface text-sm font-medium hover:border-secondary hover:text-secondary transition-colors duration-300 cursor-default">Sanghoon Chae <span class="text-outline text-xs ml-1">NUS, Singapore</span></span>
-  </div>
+  <h2 class="font-headline text-2xl md:text-3xl font-medium mb-6">Collaborators</h2>
+  <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2 mb-8">
+    <li class="font-body text-sm text-on-surface">Prof. Yaron Oz <span class="text-outline">TAU Physics</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Haim Suchowski <span class="text-outline">TAU Physics</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. David Mendlovic <span class="text-outline">TAU EE</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Ady Arie <span class="text-outline">TAU EE</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Meir Feder <span class="text-outline">TAU EE</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Dan Raviv <span class="text-outline">TAU EE</span></li>
+    <li class="font-body text-sm text-on-surface">Dr. Ariel Lellouch <span class="text-outline">TAU Geophysics</span></li>
+    <li class="font-body text-sm text-on-surface">Dr. Itay Hen <span class="text-outline">USC / ISI</span></li>
+    <li class="font-body text-sm text-on-surface">Dr. De-Liang Zhong <span class="text-outline">Imperial College London</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Kwek Leong Chuan <span class="text-outline">NUS / CQT</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Alon Baabad <span class="text-outline">TAU</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Jonatan Ostrometzky <span class="text-outline">TAU EE</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Ai Qun Liu <span class="text-outline">NTU, Singapore</span></li>
+    <li class="font-body text-sm text-on-surface">Prof. Hagai Eisenberg <span class="text-outline">HUJI</span></li>
+  </ul>
+  <p class="font-body text-sm text-on-surface-variant leading-relaxed max-w-4xl"><span class="text-on-surface font-medium">Students and co-authors:</span> Jonatan Piasetzky, Amit Rotem, Yehonatan Drori, Yuval Warshavsky, Ori Shem-Ur, Noam Rimock, Noam Levi, Mark Glass, Ido Nitzan Hidekel, Gal Lifshitz, Gal Hodeda, Emmanuel Almog, Omer Hershko, Homer Levy, Yoav Yosif-Or, Liav Hen, Ofir Nissan, Natanel Nissan, Yanay Katz-Danan, Victor M. Bastidas, Yuancheng Zhan, Norman T. W. Koo, Kian Hwee Lim, Hui Zhang, Lingxiao Wan, Sanghoon Chae, Tomer Nahum, Michael Tzukran, Paz Or, Yehuda Pilnyak, Nitzan Livneh.</p>
 </section>
 
-<!-- Divider -->
-<div class="w-full h-px bg-outline-variant/40"></div>
-
-<!-- ═══ TOPICS / WORD CLOUD ═══ -->
-<section id="topics" class="py-16 md:py-24">
-  <div class="mb-6 text-center">
-    <span class="font-label text-secondary text-xs tracking-[0.25em] uppercase mb-4 block">Research Fingerprint</span>
-    <h2 class="font-headline text-3xl md:text-4xl font-medium tracking-tight">Topics &amp; Keywords</h2>
-  </div>
-  <div id="wcWrap" class="max-w-4xl mx-auto">
-    <canvas id="wordcloud" class="w-full block"></canvas>
-  </div>
-  <p class="text-xs text-on-tertiary-container text-center italic mt-4">Click a topic to explore the related papers</p>
-</section>
+<!-- ═══ PERSONAL ═══ -->
+<figure class="mb-16 flex flex-col sm:flex-row gap-6 sm:items-center">
+  <img src="figures/fresnelLens.jpeg" alt="My son looking through a Fresnel lens" loading="lazy" onclick="openImage('figures/fresnelLens.jpeg','Where it starts: my son with a Fresnel lens')" class="w-40 aspect-square object-cover rounded-lg cursor-pointer"/>
+  <figcaption><h2 class="font-headline text-2xl font-medium text-on-surface mb-1">Where it starts</h2><p class="font-body text-sm text-on-surface-variant">My son, exploring a Fresnel lens right after I tried to explain how it works.</p></figcaption>
+</figure>
 
 </main>
 
@@ -930,13 +950,14 @@ body { background-color: #faf9f7; color: #1a1c1b; }
     <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-12">
       <div class="max-w-md text-center md:text-left">
         <h2 class="font-headline text-3xl md:text-4xl font-medium text-inverse-on-surface mb-4">Get in touch</h2>
-        <p class="font-body text-inverse-on-surface/70 text-sm leading-relaxed">I'm always happy to chat about research, potential collaborations, or new opportunities.</p>
+        <p class="font-body text-inverse-on-surface/70 text-sm leading-relaxed">For research, collaborations or postdoc opportunities, email is best. For Dtect Labs, please use <a href="https://dtectlabs.com/contact/" target="_blank" class="underline underline-offset-4 text-inverse-on-surface">dtectlabs.com/contact</a>.</p>
       </div>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="mailto:khencohen@mail.tau.ac.il" class="bg-surface-container-lowest text-on-surface font-label text-xs tracking-wide px-7 py-4 rounded-lg hover:bg-primary-fixed-dim transition-colors no-underline flex items-center gap-2">
           <span class="material-symbols-outlined text-[18px]">mail</span> khencohen@mail.tau.ac.il
         </a>
         <a href="mailto:cohenc3@gmail.com" class="border border-inverse-on-surface/30 text-inverse-on-surface font-label text-xs tracking-wide px-7 py-4 rounded-lg hover:bg-inverse-on-surface/10 transition-colors no-underline">cohenc3@gmail.com</a>
+        <a href="https://www.linkedin.com/in/khencohen/" target="_blank" class="border border-inverse-on-surface/30 text-inverse-on-surface font-label text-xs tracking-wide px-7 py-4 rounded-lg hover:bg-inverse-on-surface/10 transition-colors no-underline">LinkedIn</a>
         <a href="https://github.com/khencohen" target="_blank" class="border border-inverse-on-surface/30 text-inverse-on-surface font-label text-xs tracking-wide px-7 py-4 rounded-lg hover:bg-inverse-on-surface/10 transition-colors no-underline">GitHub</a>
         <a href="https://orcid.org/0000-0002-1802-8146" target="_blank" class="border border-inverse-on-surface/30 text-inverse-on-surface font-label text-xs tracking-wide px-7 py-4 rounded-lg hover:bg-inverse-on-surface/10 transition-colors no-underline">ORCID</a>
       </div>
@@ -959,7 +980,6 @@ body { background-color: #faf9f7; color: #1a1c1b; }
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
 <script>
 // Mobile nav toggle
 document.getElementById('hamburger').addEventListener('click', () => {
@@ -995,23 +1015,20 @@ function toggleFilter(filter) {
   applyFilter(filter);
 }
 
-function pickTopic(f) {
-  toggleFilter(f);
-  if (activeFilter === f) {
-    const pubs = document.getElementById('publications');
-    if (pubs) pubs.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+function togglePubs(open) {
+  const list = document.getElementById('publications');
+  const show = open === undefined ? !list.classList.contains('show-all') : open;
+  list.classList.toggle('show-all', show);
+  const btn = document.getElementById('pubToggle');
+  btn.setAttribute('aria-expanded', show);
+  btn.textContent = show ? 'Show fewer papers' : 'Show all 20 papers';
 }
 
 function applyFilter(filter) {
+  togglePubs(true);
   // Update filter buttons
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.filter === filter);
-  });
-
-  // Update research cards
-  document.querySelectorAll('.research-card').forEach(card => {
-    card.classList.toggle('active', card.dataset.filter === filter);
   });
 
   // Filter publications
@@ -1025,7 +1042,6 @@ function applyFilter(filter) {
 
 function clearFilters() {
   document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-  document.querySelectorAll('.research-card').forEach(card => card.classList.remove('active'));
   document.querySelectorAll('.pub-row').forEach(row => row.classList.remove('dimmed'));
 }
 
@@ -1072,43 +1088,6 @@ imgOverlay.addEventListener('click', e => { if (e.target !== imgViewer) closeIma
 document.getElementById('imgClose').addEventListener('click', closeImage);
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVideo(); closeImage(); } });
-
-// ═══ WORD CLOUD ═══
-const wcList = [
-  ['Quantum information',10,'qi'],['Photonic computing',10,'qo'],['Machine learning theory',9.5,'ai'],['Quantum optics',9.5,'qo'],
-  ['Integrated quantum gates',7.5,'qo'],['Quantum scrambling',7,'qi'],['Boson sampling',7,'qi'],['Distributed acoustic sensing',7,'qo'],
-  ['Neural-network linearization',6.5,'ai'],['Quantum key distribution',6.5,'qo'],
-  ['Directional couplers',5,'qo'],['Many-body localization',5,'qi'],['Spatial mode sorting',5,'qo'],['Deepfake detection',5,'ai'],
-  ['Gaussian mixtures',5,'ai'],['Integrable models',5,'qi'],['CNOT gates',5,'qo'],['Graph states',5,'qi'],['Fiber-optic sensing',5,'qo'],['Robust control',4.5,'qo'],
-  ['Silicon photonics',3.5,'qo'],['Complexity measures',3.5,'qi'],['Traffic monitoring',3.5,'qo'],['Super-resolution',3.5,'qo'],
-  ['Dynamic vision sensor',3.5,'qo'],['Thermal imaging',3.5,'qo'],['Generative models',3.5,'ai'],['Sparse coding',3.5,'ai'],
-];
-function drawCloud() {
-  if (typeof WordCloud === 'undefined') return;
-  const canvas = document.getElementById('wordcloud'), wrap = document.getElementById('wcWrap');
-  if (!canvas || !wrap) return;
-  const w = wrap.clientWidth || 800;
-  const h = Math.max(340, Math.round(w * (w < 640 ? 1.0 : 0.58)));
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = w * dpr; canvas.height = h * dpr;
-  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-  const scale = (w / 860) * dpr;
-  WordCloud(canvas, {
-    list: wcList.map(x => [x[0], x[1]]),
-    gridSize: Math.max(4, Math.round(6 * scale)),
-    weightFactor: wt => wt * 8.5 * scale,
-    fontFamily: 'EB Garamond, serif', fontWeight: '500',
-    color: (word, weight) => weight >= 9 ? '#1a1c1b' : weight >= 6.4 ? '#536256' : weight >= 4.4 ? '#5b5f5e' : '#918c7e',
-    rotateRatio: 0.26, rotationSteps: 2, minRotation: -Math.PI / 2, maxRotation: 0,
-    backgroundColor: 'transparent', drawOutOfBound: false, shrinkToFit: true,
-    click: item => { const t = wcList.find(x => x[0] === item[0]); if (t) pickTopic(t[2]); },
-    hover: item => { canvas.style.cursor = item ? 'pointer' : 'default'; },
-  });
-}
-let _wcTO;
-window.addEventListener('resize', () => { clearTimeout(_wcTO); _wcTO = setTimeout(drawCloud, 180); });
-if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawCloud); }
-else { window.addEventListener('load', drawCloud); }
 </script>
 </body>
 </html>
